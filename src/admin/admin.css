@@ -1,0 +1,363 @@
+/* SICKSAINT CMS — Lightweight SaaS Admin Styles (isolated from public Muse AI styles) */
+.adm-shell {
+  min-height: 100vh;
+  display: flex;
+  background: #0a0908;
+  color: #ede6da;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 13px;
+}
+
+.adm-sidebar {
+  width: 248px;
+  background: #0f0d0b;
+  border-right: 1px solid rgba(237, 230, 218, 0.1);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.2s ease;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.adm-sidebar.is-collapsed {
+  width: 68px;
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid rgba(237, 230, 218, 0.08);
+}
+
+.adm-nav-group {
+  padding: 10px 10px 4px;
+}
+
+.adm-nav-label {
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c7468;
+  padding: 6px 10px;
+}
+
+.adm-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #b4aa9a;
+  text-decoration: none;
+  margin-bottom: 2px;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.adm-nav-link:hover {
+  background: rgba(237, 230, 218, 0.06);
+  color: #ede6da;
+}
+
+.adm-nav-link.active {
+  background: #c8311c;
+  color: #fff;
+}
+
+.adm-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-topbar {
+  height: 58px;
+  background: #0f0d0b;
+  border-bottom: 1px solid rgba(237, 230, 218, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  gap: 14px;
+}
+
+.adm-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 1440px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.adm-card {
+  background: #14120f;
+  border: 1px solid rgba(237, 230, 218, 0.1);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.adm-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.adm-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(237, 230, 218, 0.16);
+  background: #1b1814;
+  color: #ede6da;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.adm-btn:hover:not(:disabled) {
+  background: #24201a;
+  border-color: rgba(237, 230, 218, 0.3);
+}
+
+.adm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background: #c8311c;
+  border-color: #c8311c;
+  color: #fff;
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background: #d93822;
+  border-color: #d93822;
+}
+
+.adm-btn-danger {
+  background: rgba(200, 49, 28, 0.14);
+  border-color: rgba(200, 49, 28, 0.45);
+  color: #ff8e7c;
+}
+
+.adm-input,
+.adm-select,
+.adm-textarea {
+  width: 100%;
+  background: #0c0b09;
+  border: 1px solid rgba(237, 230, 218, 0.16);
+  border-radius: 7px;
+  padding: 8px 11px;
+  color: #ede6da;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.adm-input:focus,
+.adm-select:focus,
+.adm-textarea:focus {
+  outline: none;
+  border-color: #c8311c;
+}
+
+.adm-textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.adm-label {
+  display: block;
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9e9485;
+  margin-bottom: 5px;
+}
+
+.adm-field {
+  margin-bottom: 12px;
+}
+
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.adm-badge-green {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.adm-badge-amber {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.adm-badge-red {
+  background: rgba(200, 49, 28, 0.18);
+  color: #ff8e7c;
+  border: 1px solid rgba(200, 49, 28, 0.35);
+}
+
+.adm-badge-muted {
+  background: rgba(237, 230, 218, 0.08);
+  color: #b4aa9a;
+  border: 1px solid rgba(237, 230, 218, 0.14);
+}
+
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.adm-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8174;
+  border-bottom: 1px solid rgba(237, 230, 218, 0.1);
+}
+
+.adm-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(237, 230, 218, 0.06);
+  vertical-align: middle;
+}
+
+.adm-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.adm-page-title {
+  font-family: Fraunces, serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.adm-page-sub {
+  font-size: 12px;
+  color: #9e9485;
+  margin: 4px 0 0;
+}
+
+.adm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  z-index: 60;
+  padding: 18px;
+}
+
+.adm-modal {
+  background: #14120f;
+  border: 1px solid rgba(237, 230, 218, 0.14);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.adm-toast-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 8px;
+  z-index: 99;
+}
+
+.adm-toast {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid rgba(237, 230, 218, 0.14);
+  background: #1a1714;
+  color: #ede6da;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.adm-toast-success {
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #bbf7d0;
+}
+
+.adm-toast-error {
+  border-color: rgba(200, 49, 28, 0.55);
+  color: #fecaca;
+}
+
+.adm-mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .adm-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .adm-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+  .adm-mobile-toggle {
+    display: inline-flex;
+  }
+  .adm-content {
+    padding: 16px;
+  }
+}

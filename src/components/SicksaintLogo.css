@@ -1,0 +1,324 @@
+/* SICKSAINT Definitive Liquid-Chrome Logo System
+ * Animations: light-pour reveal, travelling chrome sheen, light-only pointer parallax, hover glint.
+ * STRICTLY NO rotation, spinning, flipping, or bouncing.
+ */
+
+.ss-logo {
+  --ss-lx: 50%;
+  --ss-ly: 35%;
+  --ss-emblem-h: 56px;
+  --ss-word-size: 22px;
+  --ss-desc-size: 8.5px;
+  --ss-gap: 12px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ss-gap);
+  text-decoration: none;
+  color: #ede6da;
+  line-height: 1;
+  user-select: none;
+  vertical-align: middle;
+  flex-shrink: 0;
+  /* One-time chrome light-pour reveal under 1.2s */
+  animation: ssLogoPour 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ss-logo--mobile {
+  --ss-emblem-h: 42px;
+  --ss-word-size: 18px;
+  --ss-gap: 9px;
+}
+
+.ss-logo--sm {
+  --ss-emblem-h: 40px;
+  --ss-word-size: 18px;
+  --ss-desc-size: 7.5px;
+  --ss-gap: 9px;
+}
+
+.ss-logo--lg {
+  --ss-emblem-h: 72px;
+  --ss-word-size: 30px;
+  --ss-desc-size: 10px;
+  --ss-gap: 16px;
+}
+
+.ss-logo--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  --ss-emblem-h: 64px;
+  --ss-word-size: 24px;
+  --ss-desc-size: 9px;
+  --ss-gap: 12px;
+}
+
+.ss-logo--emblem {
+  gap: 0;
+}
+
+/* Emblem container — transparent, no badge box, stays completely still */
+.ss-logo__emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ss-emblem-h);
+  width: auto;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.ss-logo__img {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  /* Bright true liquid-chrome on black: specular white + mirror silver + subtle red rim */
+  filter: brightness(1.16) contrast(1.18) drop-shadow(0 0 8px rgba(255, 255, 255, 0.14));
+  transition: filter 0.35s ease;
+}
+
+/* Subtle liquid red rim-light whisper behind the right edge only */
+.ss-logo__rim {
+  position: absolute;
+  inset: 8% -6% 10% 42%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 72% 52%,
+    rgba(200, 49, 28, 0.42) 0%,
+    rgba(200, 49, 28, 0.12) 52%,
+    transparent 76%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+/* Pointer-tracking light sheen overlay (parallax of light only) */
+.ss-logo__light {
+  position: absolute;
+  inset: -6%;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at var(--ss-lx) var(--ss-ly),
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(237, 230, 218, 0.08) 38%,
+    transparent 65%
+  );
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+  border-radius: 50%;
+}
+
+/* Periodic travelling chrome sheen masked precisely to the SS sigil */
+.ss-logo__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url('/assets/logo/sicksaint-emblem-header-1x.png');
+  mask-image: url('/assets/logo/sicksaint-emblem-header-1x.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ss-logo__sheen::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 72%;
+  height: 140%;
+  background: linear-gradient(
+    108deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(255, 255, 255, 0.96) 52%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: ssChromeSweep 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Optional loader mode: gentle sheen pulse, still zero rotation */
+.ss-logo--loading .ss-logo__sheen::after {
+  animation: ssChromeSweep 1.8s ease-in-out infinite;
+}
+
+/* Fine four-point spark glint on the emblem's top sharpest blade tip (hover only) */
+.ss-logo__glint {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  z-index: 5;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wordmark lockup — cream base with subtle silver chrome gradient + slow sheen sweep */
+.ss-logo__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ss-logo__word {
+  position: relative;
+  display: inline-block;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: var(--ss-word-size);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  background: linear-gradient(
+    108deg,
+    #f5efe4 0%,
+    #d4d0c8 22%,
+    #f5efe4 38%,
+    #ffffff 50%,
+    #ded9cf 62%,
+    #f5efe4 78%,
+    #b8b2a7 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: ssWordSheen 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ss-logo__dot {
+  color: #c8311c;
+  -webkit-text-fill-color: #c8311c;
+  font-style: normal;
+  display: inline-block;
+  transition: filter 0.3s ease;
+}
+
+.ss-logo__desc {
+  margin-top: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: var(--ss-desc-size);
+  letter-spacing: 0.32em;
+  color: #b7ae9f;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Hover state: red rim intensifies slightly + top tip glint spark (no scaling jump, no rotation) */
+.ss-logo:hover .ss-logo__rim,
+.ss-logo:focus-visible .ss-logo__rim {
+  opacity: 1;
+}
+
+.ss-logo:hover .ss-logo__light,
+.ss-logo:focus-visible .ss-logo__light {
+  opacity: 0.92;
+}
+
+.ss-logo:hover .ss-logo__img,
+.ss-logo:focus-visible .ss-logo__img {
+  filter: brightness(1.26) contrast(1.22) drop-shadow(0 0 11px rgba(255, 255, 255, 0.22));
+}
+
+.ss-logo:hover .ss-logo__dot,
+.ss-logo:focus-visible .ss-logo__dot {
+  filter: drop-shadow(0 0 7px rgba(200, 49, 28, 0.85));
+}
+
+.ss-logo:hover .ss-logo__glint,
+.ss-logo:focus-visible .ss-logo__glint {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Responsive desktop -> mobile header scaling */
+@media (max-width: 760px) {
+  .ss-logo--responsive {
+    --ss-emblem-h: 42px;
+    --ss-word-size: 18px;
+    --ss-gap: 9px;
+  }
+
+  .ss-logo--responsive .ss-logo__desc {
+    display: none;
+  }
+}
+
+@keyframes ssLogoPour {
+  0% {
+    opacity: 0;
+    filter: brightness(1.7) blur(2px);
+    clip-path: inset(0 100% 0 0);
+  }
+  70% {
+    opacity: 1;
+    filter: brightness(1.14) blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ssChromeSweep {
+  0%, 52% {
+    left: -130%;
+  }
+  82%, 100% {
+    left: 165%;
+  }
+}
+
+@keyframes ssWordSheen {
+  0%, 52% {
+    background-position: 110% 0;
+  }
+  82%, 100% {
+    background-position: -30% 0;
+  }
+}
+
+/* Strict reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ss-logo,
+  .ss-logo__sheen::after,
+  .ss-logo__word {
+    animation: none !important;
+  }
+  .ss-logo {
+    opacity: 1;
+    clip-path: none;
+  }
+  .ss-logo__word {
+    background-position: 20% 0;
+  }
+  .ss-logo__light {
+    display: none;
+  }
+  .ss-logo__glint {
+    transition: none;
+  }
+}

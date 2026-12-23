@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 64" width="310" height="64" role="img" aria-label="SICKSAINT">
+  <defs>
+    <linearGradient id="ssChromeTextM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#EDE6DA"/>
+      <stop offset="100%" stop-color="#B9B0A2"/>
+    </linearGradient>
+  </defs>
+  <image href="/assets/logo/sicksaint-emblem-1x.png" x="2" y="6" width="52" height="52" preserveAspectRatio="xMidYMid meet"/>
+  <text x="66" y="42" fill="url(#ssChromeTextM)" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600" letter-spacing="2">SICKSAINT<tspan fill="#C8311C">.</tspan></text>
+</svg>
